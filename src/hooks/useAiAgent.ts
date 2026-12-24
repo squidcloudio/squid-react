@@ -33,6 +33,8 @@ interface BaseChatMessage {
 export interface AiChatMessage extends BaseChatMessage {
   type: 'ai';
   voiceFile?: File;
+  /** Summaries of the reasoning behind a message loaded from the chat history, oldest first. */
+  reasoning?: Array<string>;
 }
 
 export interface UserChatMessage extends BaseChatMessage {
@@ -223,6 +225,7 @@ export function useAiHook(
               type: item.source,
               message: item.message,
               jobId: undefined,
+              ...(item.reasoning ? { reasoning: item.reasoning } : {}),
             };
           });
           setHistory(history);
